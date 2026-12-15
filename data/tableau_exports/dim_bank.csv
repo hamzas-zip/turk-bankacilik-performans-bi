@@ -1,0 +1,7 @@
+bank_code,bank_name,ownership_group,scale_tier
+GARAN,Garanti BBVA,Özel Mevduat,Büyük Ölçek Özel
+AKBNK,Akbank,Özel Mevduat,Büyük Ölçek Özel
+ISCTR,Türkiye İş Bankası,Özel Mevduat,Büyük Ölçek Özel
+YKBNK,Yapı Kredi,Özel Mevduat,Büyük Ölçek Özel
+VAKBN,VakıfBank,Kamu Mevduat,Kamu Sermayeli
+HALKB,Halkbank,Kamu Mevduat,Kamu Sermayeli

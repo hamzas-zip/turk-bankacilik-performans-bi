@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: dim_bank
+    columns:
+      - name: bank_code
+        tests:
+          - unique
+          - not_null
+      - name: bank_name
+        tests:
+          - not_null
+
+  - name: dim_period
+    columns:
+      - name: period_code
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_bank_quarterly_kpis
+    columns:
+      - name: bank_code
+        tests:
+          - not_null
+      - name: period_code
+        tests:
+          - not_null
+      - name: total_assets_bn
+        tests:
+          - not_null
+      - name: total_equity_bn
+        tests:
+          - not_null

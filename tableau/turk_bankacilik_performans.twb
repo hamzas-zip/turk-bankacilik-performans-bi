@@ -1,0 +1,2294 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2025.1.0 (20251.25.0313.2002)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource hasconnection="false" inline="true" name="Parameters" version="18.1">
+      <aliases enabled="yes" />
+      <column caption="Fonlama Faiz Şoku (bps)" datatype="real" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="100.0">
+        <calculation class="tableau" formula="100.0" />
+        <range max="500.0" min="-300.0" granularity="25.0" />
+      </column>
+      <column caption="Kredi Karşılık Artış Şoku (%)" datatype="real" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="20.0">
+        <calculation class="tableau" formula="20.0" />
+        <range max="100.0" min="0.0" granularity="5.0" />
+      </column>
+    </datasource>
+    <datasource caption="Türk Bankacılık KAP UFRS Analitik Veri" inline="true" name="federated.turk_bankacilik_performans" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="turk_bankacilik_performans" name="textscan.turk_bankacilik_performans_csv">
+            <connection class="textscan" directory="Data/Datasources" filename="turk_bankacilik_performans_master.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.turk_bankacilik_performans_csv" name="turk_bankacilik_performans_master.csv" table="[turk_bankacilik_performans_master#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="bank_code" ordinal="0" />
+            <column datatype="string" name="bank_name" ordinal="1" />
+            <column datatype="string" name="ownership_group" ordinal="2" />
+            <column datatype="integer" name="fiscal_year" ordinal="3" />
+            <column datatype="integer" name="fiscal_quarter" ordinal="4" />
+            <column datatype="string" name="period_code" ordinal="5" />
+            <column datatype="integer" name="period_sort_key" ordinal="6" />
+            <column datatype="string" name="period_end_date" ordinal="7" />
+            <column datatype="real" name="total_assets_bn" ordinal="8" />
+            <column datatype="real" name="cash_and_cbrt_bn" ordinal="9" />
+            <column datatype="real" name="total_loans_bn" ordinal="10" />
+            <column datatype="real" name="total_deposits_bn" ordinal="11" />
+            <column datatype="real" name="total_equity_bn" ordinal="12" />
+            <column datatype="real" name="q_interest_income_bn" ordinal="13" />
+            <column datatype="real" name="q_interest_expense_bn" ordinal="14" />
+            <column datatype="real" name="q_nii_bn" ordinal="15" />
+            <column datatype="real" name="q_swap_adj_nii_bn" ordinal="16" />
+            <column datatype="real" name="q_net_fee_bn" ordinal="17" />
+            <column datatype="real" name="q_swap_cost_bn" ordinal="18" />
+            <column datatype="real" name="q_operating_income_bn" ordinal="19" />
+            <column datatype="real" name="q_provisions_bn" ordinal="20" />
+            <column datatype="real" name="q_opex_bn" ordinal="21" />
+            <column datatype="real" name="q_net_profit_bn" ordinal="22" />
+            <column datatype="real" name="roe_annualized_pct" ordinal="23" />
+            <column datatype="real" name="roa_annualized_pct" ordinal="24" />
+            <column datatype="real" name="nim_annualized_pct" ordinal="25" />
+            <column datatype="real" name="swap_adj_nim_pct" ordinal="26" />
+            <column datatype="real" name="loan_to_deposit_pct" ordinal="27" />
+            <column datatype="real" name="fee_to_opex_coverage_pct" ordinal="28" />
+            <column datatype="real" name="cost_to_income_pct" ordinal="29" />
+            <column datatype="real" name="cost_of_risk_bps" ordinal="30" />
+            <column datatype="real" name="asset_market_share_pct" ordinal="31" />
+            <column datatype="real" name="loan_market_share_pct" ordinal="32" />
+            <column datatype="real" name="deposit_market_share_pct" ordinal="33" />
+            <column datatype="real" name="loan_growth_yoy_pct" ordinal="34" />
+            <column datatype="string" name="record_type" ordinal="35" />
+            <column datatype="real" name="cor_zscore" ordinal="36" />
+            <column datatype="real" name="roe_zscore" ordinal="37" />
+            <column datatype="string" name="risk_signal" ordinal="38" />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>bank_code</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[bank_code]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>bank_code</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>bank_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[bank_name]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>bank_name</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>ownership_group</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ownership_group]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>ownership_group</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>fiscal_year</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[fiscal_year]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>fiscal_year</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>fiscal_quarter</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[fiscal_quarter]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>fiscal_quarter</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>period_code</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[period_code]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>period_code</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>period_sort_key</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[period_sort_key]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>period_sort_key</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>period_end_date</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[period_end_date]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>period_end_date</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_assets_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[total_assets_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>total_assets_bn</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>cash_and_cbrt_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[cash_and_cbrt_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>cash_and_cbrt_bn</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_loans_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[total_loans_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>total_loans_bn</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_deposits_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[total_deposits_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>total_deposits_bn</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_equity_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[total_equity_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>total_equity_bn</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>q_interest_income_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[q_interest_income_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>q_interest_income_bn</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>q_interest_expense_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[q_interest_expense_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>q_interest_expense_bn</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>q_nii_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[q_nii_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>q_nii_bn</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>q_swap_adj_nii_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[q_swap_adj_nii_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>q_swap_adj_nii_bn</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>q_net_fee_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[q_net_fee_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>q_net_fee_bn</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>q_swap_cost_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[q_swap_cost_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>q_swap_cost_bn</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>q_operating_income_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[q_operating_income_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>q_operating_income_bn</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>q_provisions_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[q_provisions_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>q_provisions_bn</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>q_opex_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[q_opex_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>q_opex_bn</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>q_net_profit_bn</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[q_net_profit_bn]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>q_net_profit_bn</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>roe_annualized_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[roe_annualized_pct]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>roe_annualized_pct</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>roa_annualized_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[roa_annualized_pct]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>roa_annualized_pct</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>nim_annualized_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[nim_annualized_pct]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>nim_annualized_pct</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>swap_adj_nim_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[swap_adj_nim_pct]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>swap_adj_nim_pct</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>loan_to_deposit_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[loan_to_deposit_pct]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>loan_to_deposit_pct</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>fee_to_opex_coverage_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[fee_to_opex_coverage_pct]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>fee_to_opex_coverage_pct</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>cost_to_income_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[cost_to_income_pct]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>cost_to_income_pct</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>cost_of_risk_bps</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[cost_of_risk_bps]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>cost_of_risk_bps</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>asset_market_share_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[asset_market_share_pct]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>asset_market_share_pct</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>loan_market_share_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[loan_market_share_pct]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>loan_market_share_pct</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>deposit_market_share_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[deposit_market_share_pct]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>deposit_market_share_pct</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>loan_growth_yoy_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[loan_growth_yoy_pct]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>loan_growth_yoy_pct</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>record_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[record_type]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>record_type</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>cor_zscore</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[cor_zscore]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>cor_zscore</remote-alias>
+            <ordinal>36</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>roe_zscore</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[roe_zscore]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>roe_zscore</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Avg</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>risk_signal</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[risk_signal]</local-name>
+            <parent-name>[turk_bankacilik_performans_master.csv]</parent-name>
+            <remote-alias>risk_signal</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="6 Büyük Banka Aktif Payı (%)" datatype="real" name="[asset_market_share_pct]" role="measure" type="quantitative" />
+      <column caption="Borsa Kodu" datatype="string" name="[bank_code]" role="dimension" type="nominal" />
+      <column caption="Banka Adı" datatype="string" name="[bank_name]" role="dimension" type="nominal" />
+      <column caption="cash and cbrt bn" datatype="real" name="[cash_and_cbrt_bn]" role="measure" type="quantitative" />
+      <column caption="cor zscore" datatype="real" name="[cor_zscore]" role="measure" type="quantitative" />
+      <column caption="Kredi Risk Maliyeti - Cost of Risk (bps)" datatype="real" name="[cost_of_risk_bps]" role="measure" type="quantitative" />
+      <column caption="Gider / Gelir Oranı (%)" datatype="real" name="[cost_to_income_pct]" role="measure" type="quantitative" />
+      <column caption="deposit market share pct" datatype="real" name="[deposit_market_share_pct]" role="measure" type="quantitative" />
+      <column caption="Komisyon / OPEX Karşılama Oranı (%)" datatype="real" name="[fee_to_opex_coverage_pct]" role="measure" type="quantitative" />
+      <column caption="Çeyrek" datatype="integer" name="[fiscal_quarter]" role="measure" type="quantitative" />
+      <column caption="Mali Yıl" datatype="integer" name="[fiscal_year]" role="dimension" type="ordinal" />
+      <column caption="loan growth yoy pct" datatype="real" name="[loan_growth_yoy_pct]" role="measure" type="quantitative" />
+      <column caption="loan market share pct" datatype="real" name="[loan_market_share_pct]" role="measure" type="quantitative" />
+      <column caption="Kredi / Mevduat Oranı (%)" datatype="real" name="[loan_to_deposit_pct]" role="measure" type="quantitative" />
+      <column caption="Net Faiz Marjı NIM (%)" datatype="real" name="[nim_annualized_pct]" role="measure" type="quantitative" />
+      <column caption="Sermaye Grubu" datatype="string" name="[ownership_group]" role="dimension" type="nominal" />
+      <column caption="Dönem" datatype="string" name="[period_code]" role="dimension" type="nominal" />
+      <column caption="Dönem Sonu Tarihi" datatype="string" name="[period_end_date]" role="dimension" type="nominal" />
+      <column caption="period sort key" datatype="integer" name="[period_sort_key]" role="measure" type="quantitative" />
+      <column caption="q interest expense bn" datatype="real" name="[q_interest_expense_bn]" role="measure" type="quantitative" />
+      <column caption="q interest income bn" datatype="real" name="[q_interest_income_bn]" role="measure" type="quantitative" />
+      <column caption="Çeyreklik Net Ücret ve Komisyon (Milyar TL)" datatype="real" name="[q_net_fee_bn]" role="measure" type="quantitative" />
+      <column caption="Çeyreklik Net Dönem Kârı (Milyar TL)" datatype="real" name="[q_net_profit_bn]" role="measure" type="quantitative" />
+      <column caption="Çeyreklik Net Faiz Geliri (Milyar TL)" datatype="real" name="[q_nii_bn]" role="measure" type="quantitative" />
+      <column caption="q operating income bn" datatype="real" name="[q_operating_income_bn]" role="measure" type="quantitative" />
+      <column caption="Çeyreklik Faaliyet Gideri OPEX (Milyar TL)" datatype="real" name="[q_opex_bn]" role="measure" type="quantitative" />
+      <column caption="Çeyreklik Beklenen Zarar Karşılığı (Milyar TL)" datatype="real" name="[q_provisions_bn]" role="measure" type="quantitative" />
+      <column caption="Swap Düzeltilmiş Net Faiz Geliri (Milyar TL)" datatype="real" name="[q_swap_adj_nii_bn]" role="measure" type="quantitative" />
+      <column caption="q swap cost bn" datatype="real" name="[q_swap_cost_bn]" role="measure" type="quantitative" />
+      <column caption="Veri Tipi" datatype="string" name="[record_type]" role="dimension" type="nominal" />
+      <column caption="Analitik Risk Sinyali" datatype="string" name="[risk_signal]" role="dimension" type="nominal" />
+      <column caption="Yıllıklandırılmış Aktif Kârlılığı ROA (%)" datatype="real" name="[roa_annualized_pct]" role="measure" type="quantitative" />
+      <column caption="Yıllıklandırılmış Özkaynak Kârlılığı ROE (%)" datatype="real" name="[roe_annualized_pct]" role="measure" type="quantitative" />
+      <column caption="roe zscore" datatype="real" name="[roe_zscore]" role="measure" type="quantitative" />
+      <column caption="Swap Düzeltilmiş NIM (%)" datatype="real" name="[swap_adj_nim_pct]" role="measure" type="quantitative" />
+      <column caption="Toplam Aktifler (Milyar TL)" datatype="real" name="[total_assets_bn]" role="measure" type="quantitative" />
+      <column caption="Toplam Mevduat (Milyar TL)" datatype="real" name="[total_deposits_bn]" role="measure" type="quantitative" />
+      <column caption="Özkaynaklar (Milyar TL)" datatype="real" name="[total_equity_bn]" role="measure" type="quantitative" />
+      <column caption="Toplam Krediler (Milyar TL)" datatype="real" name="[total_loans_bn]" role="measure" type="quantitative" />
+      <column caption="LOD Aktif Pazar Payı (%)" datatype="real" name="[Calc_LOD_Aktif_Pay]" role="measure" type="quantitative" default-format="#,##0.0">
+        <calculation class="tableau" formula="100.0 * SUM([total_assets_bn]) / SUM({FIXED [period_code] : SUM([total_assets_bn])})" />
+      </column>
+      <column caption="Stres Sonrası Net Kâr (Milyar TL)" datatype="real" name="[Calc_Stres_Net_Kar]" role="measure" type="quantitative" default-format="#,##0.0">
+        <calculation class="tableau" formula="SUM([q_net_profit_bn]) - (SUM([total_deposits_bn]) * ([Parameters].[Parameter 1] / 10000.0) * 0.25 * 0.35) - (SUM([q_provisions_bn]) * ([Parameters].[Parameter 2] / 100.0) * 0.75)" />
+      </column>
+      <column caption="Stres Sonrası ROE (%)" datatype="real" name="[Calc_Stres_ROE]" role="measure" type="quantitative" default-format="#,##0.0">
+        <calculation class="tableau" formula="400.0 * [Calc_Stres_Net_Kar] / NULLIF(SUM([total_equity_bn]), 0)" />
+      </column>
+      <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" author-locale="en_US" class="hyper" dbname="Data/Extracts/turk_bankacilik_performans.hyper" default-settings="hyper" schema="Extract" sslmode="" tablename="Extract" username="tableau_internal_user">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>bank_code</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[bank_code]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>bank_code</remote-alias>
+              <ordinal>0</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>bank_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[bank_name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>bank_name</remote-alias>
+              <ordinal>1</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>ownership_group</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ownership_group]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>ownership_group</remote-alias>
+              <ordinal>2</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>fiscal_year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[fiscal_year]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>fiscal_year</remote-alias>
+              <ordinal>3</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>fiscal_quarter</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[fiscal_quarter]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>fiscal_quarter</remote-alias>
+              <ordinal>4</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>period_code</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[period_code]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>period_code</remote-alias>
+              <ordinal>5</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>period_sort_key</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[period_sort_key]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>period_sort_key</remote-alias>
+              <ordinal>6</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>period_end_date</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[period_end_date]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>period_end_date</remote-alias>
+              <ordinal>7</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>total_assets_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[total_assets_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>total_assets_bn</remote-alias>
+              <ordinal>8</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>cash_and_cbrt_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[cash_and_cbrt_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>cash_and_cbrt_bn</remote-alias>
+              <ordinal>9</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>total_loans_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[total_loans_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>total_loans_bn</remote-alias>
+              <ordinal>10</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>total_deposits_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[total_deposits_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>total_deposits_bn</remote-alias>
+              <ordinal>11</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>total_equity_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[total_equity_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>total_equity_bn</remote-alias>
+              <ordinal>12</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>q_interest_income_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[q_interest_income_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>q_interest_income_bn</remote-alias>
+              <ordinal>13</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>q_interest_expense_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[q_interest_expense_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>q_interest_expense_bn</remote-alias>
+              <ordinal>14</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>q_nii_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[q_nii_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>q_nii_bn</remote-alias>
+              <ordinal>15</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>q_swap_adj_nii_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[q_swap_adj_nii_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>q_swap_adj_nii_bn</remote-alias>
+              <ordinal>16</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>q_net_fee_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[q_net_fee_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>q_net_fee_bn</remote-alias>
+              <ordinal>17</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>q_swap_cost_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[q_swap_cost_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>q_swap_cost_bn</remote-alias>
+              <ordinal>18</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>q_operating_income_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[q_operating_income_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>q_operating_income_bn</remote-alias>
+              <ordinal>19</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>q_provisions_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[q_provisions_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>q_provisions_bn</remote-alias>
+              <ordinal>20</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>q_opex_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[q_opex_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>q_opex_bn</remote-alias>
+              <ordinal>21</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>q_net_profit_bn</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[q_net_profit_bn]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>q_net_profit_bn</remote-alias>
+              <ordinal>22</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>roe_annualized_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[roe_annualized_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>roe_annualized_pct</remote-alias>
+              <ordinal>23</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>roa_annualized_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[roa_annualized_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>roa_annualized_pct</remote-alias>
+              <ordinal>24</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>nim_annualized_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[nim_annualized_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>nim_annualized_pct</remote-alias>
+              <ordinal>25</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>swap_adj_nim_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[swap_adj_nim_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>swap_adj_nim_pct</remote-alias>
+              <ordinal>26</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>loan_to_deposit_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[loan_to_deposit_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>loan_to_deposit_pct</remote-alias>
+              <ordinal>27</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>fee_to_opex_coverage_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[fee_to_opex_coverage_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>fee_to_opex_coverage_pct</remote-alias>
+              <ordinal>28</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>cost_to_income_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[cost_to_income_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>cost_to_income_pct</remote-alias>
+              <ordinal>29</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>cost_of_risk_bps</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[cost_of_risk_bps]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>cost_of_risk_bps</remote-alias>
+              <ordinal>30</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>asset_market_share_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[asset_market_share_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>asset_market_share_pct</remote-alias>
+              <ordinal>31</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>loan_market_share_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[loan_market_share_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>loan_market_share_pct</remote-alias>
+              <ordinal>32</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>deposit_market_share_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[deposit_market_share_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>deposit_market_share_pct</remote-alias>
+              <ordinal>33</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>loan_growth_yoy_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[loan_growth_yoy_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>loan_growth_yoy_pct</remote-alias>
+              <ordinal>34</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>record_type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[record_type]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>record_type</remote-alias>
+              <ordinal>35</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>cor_zscore</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[cor_zscore]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>cor_zscore</remote-alias>
+              <ordinal>36</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>roe_zscore</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[roe_zscore]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>roe_zscore</remote-alias>
+              <ordinal>37</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Avg</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>risk_signal</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[risk_signal]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>risk_signal</remote-alias>
+              <ordinal>38</ordinal>
+              <family>turk_bankacilik_performans_master.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="KPI_Toplam_Net_Kar">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="10" fontcolor="#0F2C59">Toplam Net Kâr</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Türk Bankacılık KAP UFRS Analitik Veri" name="federated.turk_bankacilik_performans" />
+          </datasources>
+          <datasource-dependencies datasource="federated.turk_bankacilik_performans">
+            <column caption="Çeyreklik Net Dönem Kârı (Milyar TL)" datatype="real" name="[q_net_profit_bn]" role="measure" type="quantitative" />
+            <column-instance column="[q_net_profit_bn]" derivation="Sum" name="[sum:q_net_profit_bn:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="display-field-labels" scope="rows" value="false" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold="true" fontsize="9" fontcolor="#475569">6 BÜYÜK BANKA NET KÂR (MİLYAR TL)
+</run>
+                <run bold="true" fontsize="17" fontcolor="#0F2C59">&lt;[federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="cell">
+                <format attr="text-align" value="center" />
+                <format attr="vertical-align" value="center" />
+              </style-rule>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{5F54B97B-32C7-5435-890F-449C27EDE5B3}" />
+    </worksheet>
+    <worksheet name="KPI_Ortalama_ROE">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="10" fontcolor="#0F2C59">Ortalama ROE</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Türk Bankacılık KAP UFRS Analitik Veri" name="federated.turk_bankacilik_performans" />
+          </datasources>
+          <datasource-dependencies datasource="federated.turk_bankacilik_performans">
+            <column caption="Yıllıklandırılmış Özkaynak Kârlılığı ROE (%)" datatype="real" name="[roe_annualized_pct]" role="measure" type="quantitative" />
+            <column-instance column="[roe_annualized_pct]" derivation="Avg" name="[avg:roe_annualized_pct:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="display-field-labels" scope="rows" value="false" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.turk_bankacilik_performans].[avg:roe_annualized_pct:qk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold="true" fontsize="9" fontcolor="#475569">YILLIKLANDIRILMIŞ ORTALAMA ROE (%)
+</run>
+                <run bold="true" fontsize="17" fontcolor="#0F2C59">&lt;[federated.turk_bankacilik_performans].[avg:roe_annualized_pct:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="cell">
+                <format attr="text-align" value="center" />
+                <format attr="vertical-align" value="center" />
+              </style-rule>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{77D18421-3D07-53E7-9292-8DDE3182A07B}" />
+    </worksheet>
+    <worksheet name="KPI_Komisyon_OPEX">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="10" fontcolor="#0F2C59">Komisyon / OPEX</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Türk Bankacılık KAP UFRS Analitik Veri" name="federated.turk_bankacilik_performans" />
+          </datasources>
+          <datasource-dependencies datasource="federated.turk_bankacilik_performans">
+            <column caption="Komisyon / OPEX Karşılama Oranı (%)" datatype="real" name="[fee_to_opex_coverage_pct]" role="measure" type="quantitative" />
+            <column-instance column="[fee_to_opex_coverage_pct]" derivation="Avg" name="[avg:fee_to_opex_coverage_pct:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="display-field-labels" scope="rows" value="false" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.turk_bankacilik_performans].[avg:fee_to_opex_coverage_pct:qk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold="true" fontsize="9" fontcolor="#475569">KOMİSYON / OPEX KARŞILAMA (%)
+</run>
+                <run bold="true" fontsize="17" fontcolor="#0F2C59">&lt;[federated.turk_bankacilik_performans].[avg:fee_to_opex_coverage_pct:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="cell">
+                <format attr="text-align" value="center" />
+                <format attr="vertical-align" value="center" />
+              </style-rule>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{8BFAB980-4EDF-5EB6-BE7F-2C8FABEAF6A0}" />
+    </worksheet>
+    <worksheet name="KPI_Stres_Sonrasi_Kar">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="10" fontcolor="#0F2C59">Stres Sonrası Kâr</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Türk Bankacılık KAP UFRS Analitik Veri" name="federated.turk_bankacilik_performans" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Fonlama Faiz Şoku (bps)" datatype="real" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="100.0">
+              <calculation class="tableau" formula="100.0" />
+              <range max="500.0" min="-300.0" granularity="25.0" />
+            </column>
+            <column caption="Kredi Karşılık Artış Şoku (%)" datatype="real" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="20.0">
+              <calculation class="tableau" formula="20.0" />
+              <range max="100.0" min="0.0" granularity="5.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.turk_bankacilik_performans">
+            <column caption="Çeyreklik Net Dönem Kârı (Milyar TL)" datatype="real" name="[q_net_profit_bn]" role="measure" type="quantitative" />
+            <column caption="Çeyreklik Beklenen Zarar Karşılığı (Milyar TL)" datatype="real" name="[q_provisions_bn]" role="measure" type="quantitative" />
+            <column caption="Toplam Mevduat (Milyar TL)" datatype="real" name="[total_deposits_bn]" role="measure" type="quantitative" />
+            <column caption="Stres Sonrası Net Kâr (Milyar TL)" datatype="real" name="[Calc_Stres_Net_Kar]" role="measure" type="quantitative" default-format="#,##0.0">
+              <calculation class="tableau" formula="SUM([q_net_profit_bn]) - (SUM([total_deposits_bn]) * ([Parameters].[Parameter 1] / 10000.0) * 0.25 * 0.35) - (SUM([q_provisions_bn]) * ([Parameters].[Parameter 2] / 100.0) * 0.75)" />
+            </column>
+            <column-instance column="[Calc_Stres_Net_Kar]" derivation="User" name="[usr:Calc_Stres_Net_Kar:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="display-field-labels" scope="rows" value="false" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.turk_bankacilik_performans].[usr:Calc_Stres_Net_Kar:qk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold="true" fontsize="9" fontcolor="#475569">STRES SONRASI NET KÂR (MİLYAR TL)
+</run>
+                <run bold="true" fontsize="17" fontcolor="#0F2C59">&lt;[federated.turk_bankacilik_performans].[usr:Calc_Stres_Net_Kar:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="cell">
+                <format attr="text-align" value="center" />
+                <format attr="vertical-align" value="center" />
+              </style-rule>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{A378155D-87A1-5E4E-BFFF-5214A69E2426}" />
+    </worksheet>
+    <worksheet name="Rapor 1 - Banka Olcek ve Karlilik Karnesi">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="10" fontcolor="#0F2C59">Banka Bilanço Ölçeği, Net Kâr, ROE (%) ve Komisyon/OPEX Karşılama Karnesi</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Türk Bankacılık KAP UFRS Analitik Veri" name="federated.turk_bankacilik_performans" />
+          </datasources>
+          <datasource-dependencies datasource="federated.turk_bankacilik_performans">
+            <column caption="Banka Adı" datatype="string" name="[bank_name]" role="dimension" type="nominal" />
+            <column caption="Komisyon / OPEX Karşılama Oranı (%)" datatype="real" name="[fee_to_opex_coverage_pct]" role="measure" type="quantitative" />
+            <column caption="Kredi / Mevduat Oranı (%)" datatype="real" name="[loan_to_deposit_pct]" role="measure" type="quantitative" />
+            <column caption="Sermaye Grubu" datatype="string" name="[ownership_group]" role="dimension" type="nominal" />
+            <column caption="Dönem" datatype="string" name="[period_code]" role="dimension" type="nominal" />
+            <column caption="Çeyreklik Net Dönem Kârı (Milyar TL)" datatype="real" name="[q_net_profit_bn]" role="measure" type="quantitative" />
+            <column caption="Yıllıklandırılmış Özkaynak Kârlılığı ROE (%)" datatype="real" name="[roe_annualized_pct]" role="measure" type="quantitative" />
+            <column caption="Toplam Aktifler (Milyar TL)" datatype="real" name="[total_assets_bn]" role="measure" type="quantitative" />
+            <column caption="LOD Aktif Pazar Payı (%)" datatype="real" name="[Calc_LOD_Aktif_Pay]" role="measure" type="quantitative" default-format="#,##0.0">
+              <calculation class="tableau" formula="100.0 * SUM([total_assets_bn]) / SUM({FIXED [period_code] : SUM([total_assets_bn])})" />
+            </column>
+            <column-instance column="[fee_to_opex_coverage_pct]" derivation="Avg" name="[avg:fee_to_opex_coverage_pct:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[loan_to_deposit_pct]" derivation="Avg" name="[avg:loan_to_deposit_pct:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[roe_annualized_pct]" derivation="Avg" name="[avg:roe_annualized_pct:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[total_assets_bn]" derivation="Avg" name="[avg:total_assets_bn:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[bank_name]" derivation="None" name="[none:bank_name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[ownership_group]" derivation="None" name="[none:ownership_group:nk]" pivot="key" type="nominal" />
+            <column-instance column="[q_net_profit_bn]" derivation="Sum" name="[sum:q_net_profit_bn:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calc_LOD_Aktif_Pay]" derivation="User" name="[usr:Calc_LOD_Aktif_Pay:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort="[federated.turk_bankacilik_performans].[none:bank_name:nk]" direction="DESC" is-on-innermost-dimension="true" measure-to-sort-by="[federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk]" shelf="rows" />
+          </shelf-sorts>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="display-field-labels" scope="rows" value="false" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id="0" selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[none:ownership_group:nk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[usr:Calc_LOD_Aktif_Pay:qk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[avg:loan_to_deposit_pct:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id="1" selection-relaxation-option="selection-relaxation-allow" x-axis-name="[federated.turk_bankacilik_performans].[avg:total_assets_bn:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[none:ownership_group:nk]" />
+              <text column="[federated.turk_bankacilik_performans].[avg:total_assets_bn:qk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[usr:Calc_LOD_Aktif_Pay:qk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[avg:loan_to_deposit_pct:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id="2" selection-relaxation-option="selection-relaxation-allow" x-axis-name="[federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[none:ownership_group:nk]" />
+              <text column="[federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[usr:Calc_LOD_Aktif_Pay:qk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[avg:loan_to_deposit_pct:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id="3" selection-relaxation-option="selection-relaxation-allow" x-axis-name="[federated.turk_bankacilik_performans].[avg:roe_annualized_pct:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[none:ownership_group:nk]" />
+              <text column="[federated.turk_bankacilik_performans].[avg:roe_annualized_pct:qk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[usr:Calc_LOD_Aktif_Pay:qk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[avg:loan_to_deposit_pct:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id="4" selection-relaxation-option="selection-relaxation-allow" x-axis-name="[federated.turk_bankacilik_performans].[avg:fee_to_opex_coverage_pct:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[none:ownership_group:nk]" />
+              <text column="[federated.turk_bankacilik_performans].[avg:fee_to_opex_coverage_pct:qk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[usr:Calc_LOD_Aktif_Pay:qk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[avg:loan_to_deposit_pct:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.turk_bankacilik_performans].[none:ownership_group:nk] / [federated.turk_bankacilik_performans].[none:bank_name:nk])</rows>
+        <cols>([federated.turk_bankacilik_performans].[avg:total_assets_bn:qk] + ([federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk] + ([federated.turk_bankacilik_performans].[avg:roe_annualized_pct:qk] + [federated.turk_bankacilik_performans].[avg:fee_to_opex_coverage_pct:qk])))</cols>
+      </table>
+      <simple-id uuid="{DFC9A63C-31A0-56C4-AB56-7284B88AB11D}" />
+    </worksheet>
+    <worksheet name="Rapor 2 - Ceyreklik Kar ve Marj Dongusu">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="10" fontcolor="#0F2C59">Çeyreklik Net Kâr, Swap Düzeltilmiş NIM (%) ve ROE (%) Döngüsü (2023-Q1 – 2026-Q4E)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Türk Bankacılık KAP UFRS Analitik Veri" name="federated.turk_bankacilik_performans" />
+          </datasources>
+          <datasource-dependencies datasource="federated.turk_bankacilik_performans">
+            <column caption="Banka Adı" datatype="string" name="[bank_name]" role="dimension" type="nominal" />
+            <column caption="Kredi Risk Maliyeti - Cost of Risk (bps)" datatype="real" name="[cost_of_risk_bps]" role="measure" type="quantitative" />
+            <column caption="Dönem" datatype="string" name="[period_code]" role="dimension" type="nominal" />
+            <column caption="Çeyreklik Net Dönem Kârı (Milyar TL)" datatype="real" name="[q_net_profit_bn]" role="measure" type="quantitative" />
+            <column caption="Veri Tipi" datatype="string" name="[record_type]" role="dimension" type="nominal" />
+            <column caption="Yıllıklandırılmış Özkaynak Kârlılığı ROE (%)" datatype="real" name="[roe_annualized_pct]" role="measure" type="quantitative" />
+            <column caption="Swap Düzeltilmiş NIM (%)" datatype="real" name="[swap_adj_nim_pct]" role="measure" type="quantitative" />
+            <column-instance column="[cost_of_risk_bps]" derivation="Avg" name="[avg:cost_of_risk_bps:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[roe_annualized_pct]" derivation="Avg" name="[avg:roe_annualized_pct:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[swap_adj_nim_pct]" derivation="Avg" name="[avg:swap_adj_nim_pct:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[bank_name]" derivation="None" name="[none:bank_name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[period_code]" derivation="None" name="[none:period_code:nk]" pivot="key" type="nominal" />
+            <column-instance column="[record_type]" derivation="None" name="[none:record_type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[q_net_profit_bn]" derivation="Sum" name="[sum:q_net_profit_bn:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="display-field-labels" scope="rows" value="false" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id="0" selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[none:bank_name:nk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[none:record_type:nk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[avg:cost_of_risk_bps:qk]" />
+            </encodings>
+            <style />
+          </pane>
+          <pane id="1" selection-relaxation-option="selection-relaxation-allow" y-axis-name="[federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[none:bank_name:nk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[none:record_type:nk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[avg:cost_of_risk_bps:qk]" />
+            </encodings>
+            <style />
+          </pane>
+          <pane id="2" selection-relaxation-option="selection-relaxation-allow" y-axis-name="[federated.turk_bankacilik_performans].[avg:swap_adj_nim_pct:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[none:bank_name:nk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[none:record_type:nk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[avg:cost_of_risk_bps:qk]" />
+            </encodings>
+            <style />
+          </pane>
+          <pane id="3" selection-relaxation-option="selection-relaxation-allow" y-axis-name="[federated.turk_bankacilik_performans].[avg:roe_annualized_pct:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[none:bank_name:nk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[none:record_type:nk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[avg:cost_of_risk_bps:qk]" />
+            </encodings>
+            <style />
+          </pane>
+        </panes>
+        <rows>([federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk] + ([federated.turk_bankacilik_performans].[avg:swap_adj_nim_pct:qk] + [federated.turk_bankacilik_performans].[avg:roe_annualized_pct:qk]))</rows>
+        <cols>[federated.turk_bankacilik_performans].[none:period_code:nk]</cols>
+      </table>
+      <simple-id uuid="{BED8BB38-83E0-5465-9DD0-78B1584E45B0}" />
+    </worksheet>
+    <worksheet name="Rapor 3 - Kredi Risk ve Karsilik Matrisi">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="10" fontcolor="#0F2C59">Sermaye Grubu ve Banka Bazında Dönemsel Kredi Risk Maliyeti (Cost of Risk - bps) Matrisi</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Türk Bankacılık KAP UFRS Analitik Veri" name="federated.turk_bankacilik_performans" />
+          </datasources>
+          <datasource-dependencies datasource="federated.turk_bankacilik_performans">
+            <column caption="Banka Adı" datatype="string" name="[bank_name]" role="dimension" type="nominal" />
+            <column caption="Kredi Risk Maliyeti - Cost of Risk (bps)" datatype="real" name="[cost_of_risk_bps]" role="measure" type="quantitative" />
+            <column caption="Sermaye Grubu" datatype="string" name="[ownership_group]" role="dimension" type="nominal" />
+            <column caption="Dönem" datatype="string" name="[period_code]" role="dimension" type="nominal" />
+            <column caption="Çeyreklik Beklenen Zarar Karşılığı (Milyar TL)" datatype="real" name="[q_provisions_bn]" role="measure" type="quantitative" />
+            <column caption="Analitik Risk Sinyali" datatype="string" name="[risk_signal]" role="dimension" type="nominal" />
+            <column-instance column="[cost_of_risk_bps]" derivation="Avg" name="[avg:cost_of_risk_bps:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[bank_name]" derivation="None" name="[none:bank_name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[ownership_group]" derivation="None" name="[none:ownership_group:nk]" pivot="key" type="nominal" />
+            <column-instance column="[period_code]" derivation="None" name="[none:period_code:nk]" pivot="key" type="nominal" />
+            <column-instance column="[risk_signal]" derivation="None" name="[none:risk_signal:nk]" pivot="key" type="nominal" />
+            <column-instance column="[q_provisions_bn]" derivation="Sum" name="[sum:q_provisions_bn:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="display-field-labels" scope="rows" value="false" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Square" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[avg:cost_of_risk_bps:qk]" />
+              <text column="[federated.turk_bankacilik_performans].[avg:cost_of_risk_bps:qk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[none:risk_signal:nk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[sum:q_provisions_bn:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.turk_bankacilik_performans].[none:ownership_group:nk] / [federated.turk_bankacilik_performans].[none:bank_name:nk])</rows>
+        <cols>[federated.turk_bankacilik_performans].[none:period_code:nk]</cols>
+      </table>
+      <simple-id uuid="{D0AA7D84-402D-5E06-83A1-7F67B74D99EA}" />
+    </worksheet>
+    <worksheet name="Rapor 4 - Likidite ve Komisyon Konumlandirma">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="10" fontcolor="#0F2C59">Kredi/Mevduat Dengesi (%) vs Komisyonların OPEX'i Karşılama Gücü (%) Stratejik Haritası</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Türk Bankacılık KAP UFRS Analitik Veri" name="federated.turk_bankacilik_performans" />
+          </datasources>
+          <datasource-dependencies datasource="federated.turk_bankacilik_performans">
+            <column caption="Banka Adı" datatype="string" name="[bank_name]" role="dimension" type="nominal" />
+            <column caption="Komisyon / OPEX Karşılama Oranı (%)" datatype="real" name="[fee_to_opex_coverage_pct]" role="measure" type="quantitative" />
+            <column caption="Kredi / Mevduat Oranı (%)" datatype="real" name="[loan_to_deposit_pct]" role="measure" type="quantitative" />
+            <column caption="Sermaye Grubu" datatype="string" name="[ownership_group]" role="dimension" type="nominal" />
+            <column caption="Çeyreklik Net Dönem Kârı (Milyar TL)" datatype="real" name="[q_net_profit_bn]" role="measure" type="quantitative" />
+            <column caption="Yıllıklandırılmış Özkaynak Kârlılığı ROE (%)" datatype="real" name="[roe_annualized_pct]" role="measure" type="quantitative" />
+            <column caption="Toplam Aktifler (Milyar TL)" datatype="real" name="[total_assets_bn]" role="measure" type="quantitative" />
+            <column-instance column="[fee_to_opex_coverage_pct]" derivation="Avg" name="[avg:fee_to_opex_coverage_pct:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[loan_to_deposit_pct]" derivation="Avg" name="[avg:loan_to_deposit_pct:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[roe_annualized_pct]" derivation="Avg" name="[avg:roe_annualized_pct:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[total_assets_bn]" derivation="Avg" name="[avg:total_assets_bn:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[bank_name]" derivation="None" name="[none:bank_name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[ownership_group]" derivation="None" name="[none:ownership_group:nk]" pivot="key" type="nominal" />
+            <column-instance column="[q_net_profit_bn]" derivation="Sum" name="[sum:q_net_profit_bn:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="display-field-labels" scope="rows" value="false" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[none:ownership_group:nk]" />
+              <size column="[federated.turk_bankacilik_performans].[avg:total_assets_bn:qk]" />
+              <text column="[federated.turk_bankacilik_performans].[none:bank_name:nk]" />
+              <lod column="[federated.turk_bankacilik_performans].[none:bank_name:nk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[avg:roe_annualized_pct:qk]" />
+              <tooltip column="[federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.turk_bankacilik_performans].[avg:fee_to_opex_coverage_pct:qk]</rows>
+        <cols>[federated.turk_bankacilik_performans].[avg:loan_to_deposit_pct:qk]</cols>
+      </table>
+      <simple-id uuid="{9377273D-3731-5F1C-80A0-037FC559BB09}" />
+    </worksheet>
+    <worksheet name="Rapor 5 - Stres Senaryo Karsilastirmasi">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="10" fontcolor="#0F2C59">Faiz ve Karşılık Şoku Altında Baz Net Kâr, Stres Sonrası Net Kâr ve Stres ROE (%) Karşılaştırması</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Türk Bankacılık KAP UFRS Analitik Veri" name="federated.turk_bankacilik_performans" />
+            <datasource name="Parameters" />
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Fonlama Faiz Şoku (bps)" datatype="real" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="100.0">
+              <calculation class="tableau" formula="100.0" />
+              <range max="500.0" min="-300.0" granularity="25.0" />
+            </column>
+            <column caption="Kredi Karşılık Artış Şoku (%)" datatype="real" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="20.0">
+              <calculation class="tableau" formula="20.0" />
+              <range max="100.0" min="0.0" granularity="5.0" />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.turk_bankacilik_performans">
+            <column caption="Banka Adı" datatype="string" name="[bank_name]" role="dimension" type="nominal" />
+            <column caption="Sermaye Grubu" datatype="string" name="[ownership_group]" role="dimension" type="nominal" />
+            <column caption="Çeyreklik Net Dönem Kârı (Milyar TL)" datatype="real" name="[q_net_profit_bn]" role="measure" type="quantitative" />
+            <column caption="Çeyreklik Beklenen Zarar Karşılığı (Milyar TL)" datatype="real" name="[q_provisions_bn]" role="measure" type="quantitative" />
+            <column caption="Toplam Mevduat (Milyar TL)" datatype="real" name="[total_deposits_bn]" role="measure" type="quantitative" />
+            <column caption="Özkaynaklar (Milyar TL)" datatype="real" name="[total_equity_bn]" role="measure" type="quantitative" />
+            <column caption="Stres Sonrası Net Kâr (Milyar TL)" datatype="real" name="[Calc_Stres_Net_Kar]" role="measure" type="quantitative" default-format="#,##0.0">
+              <calculation class="tableau" formula="SUM([q_net_profit_bn]) - (SUM([total_deposits_bn]) * ([Parameters].[Parameter 1] / 10000.0) * 0.25 * 0.35) - (SUM([q_provisions_bn]) * ([Parameters].[Parameter 2] / 100.0) * 0.75)" />
+            </column>
+            <column caption="Stres Sonrası ROE (%)" datatype="real" name="[Calc_Stres_ROE]" role="measure" type="quantitative" default-format="#,##0.0">
+              <calculation class="tableau" formula="400.0 * [Calc_Stres_Net_Kar] / NULLIF(SUM([total_equity_bn]), 0)" />
+            </column>
+            <column-instance column="[bank_name]" derivation="None" name="[none:bank_name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[ownership_group]" derivation="None" name="[none:ownership_group:nk]" pivot="key" type="nominal" />
+            <column-instance column="[q_net_profit_bn]" derivation="Sum" name="[sum:q_net_profit_bn:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calc_Stres_Net_Kar]" derivation="User" name="[usr:Calc_Stres_Net_Kar:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calc_Stres_ROE]" derivation="User" name="[usr:Calc_Stres_ROE:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort="[federated.turk_bankacilik_performans].[none:bank_name:nk]" direction="DESC" is-on-innermost-dimension="true" measure-to-sort-by="[federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk]" shelf="rows" />
+          </shelf-sorts>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="display-field-labels" scope="rows" value="false" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id="0" selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[usr:Calc_Stres_ROE:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id="1" selection-relaxation-option="selection-relaxation-allow" x-axis-name="[federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[usr:Calc_Stres_ROE:qk]" />
+              <text column="[federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id="2" selection-relaxation-option="selection-relaxation-allow" x-axis-name="[federated.turk_bankacilik_performans].[usr:Calc_Stres_Net_Kar:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[usr:Calc_Stres_ROE:qk]" />
+              <text column="[federated.turk_bankacilik_performans].[usr:Calc_Stres_Net_Kar:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id="3" selection-relaxation-option="selection-relaxation-allow" x-axis-name="[federated.turk_bankacilik_performans].[usr:Calc_Stres_ROE:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.turk_bankacilik_performans].[usr:Calc_Stres_ROE:qk]" />
+              <text column="[federated.turk_bankacilik_performans].[usr:Calc_Stres_ROE:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.turk_bankacilik_performans].[none:ownership_group:nk] / [federated.turk_bankacilik_performans].[none:bank_name:nk])</rows>
+        <cols>([federated.turk_bankacilik_performans].[sum:q_net_profit_bn:qk] + ([federated.turk_bankacilik_performans].[usr:Calc_Stres_Net_Kar:qk] + [federated.turk_bankacilik_performans].[usr:Calc_Stres_ROE:qk]))</cols>
+      </table>
+      <simple-id uuid="{BA3BA083-BD6A-5241-A9E6-E3460DB5A538}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder="true" name="1. Bankacilik Yonetici Komuta Paneli">
+      <style />
+      <size sizing-mode="automatic" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="7200" id="2" w="100000" x="0" y="0" type-v2="text">
+            <formatted-text>
+              <run bold="true" fontsize="13" fontcolor="#FFFFFF">TÜRK BANKACILIK PERFORMANS VE KÂRLILIK KOMUTA MERKEZİ (KAP / UFRS 2023-Q1 – 2026-Q4E)
+</run>
+              <run bold="false" fontsize="9" fontcolor="#E2E8F0">GARAN · AKBNK · ISCTR · YKBNK · VAKBN · HALKB | Tekil Çeyreklik Kârlılık, Swap Düzeltilmiş Marj, Komisyon/OPEX Tamponu ve Risk Maliyeti</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="border-color" value="#0F2C59" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#0F2C59" />
+            </zone-style>
+          </zone>
+          <zone h="9800" id="3" w="25000" x="0" y="7200" name="KPI_Toplam_Net_Kar" show-title="false">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#F8FAFC" />
+            </zone-style>
+          </zone>
+          <zone h="9800" id="4" w="25000" x="25000" y="7200" name="KPI_Ortalama_ROE" show-title="false">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#F8FAFC" />
+            </zone-style>
+          </zone>
+          <zone h="9800" id="5" w="25000" x="50000" y="7200" name="KPI_Komisyon_OPEX" show-title="false">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#F8FAFC" />
+            </zone-style>
+          </zone>
+          <zone h="9800" id="6" w="25000" x="75000" y="7200" name="KPI_Stres_Sonrasi_Kar" show-title="false">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#F8FAFC" />
+            </zone-style>
+          </zone>
+          <zone h="42000" id="7" w="52000" x="0" y="17000" name="Rapor 1 - Banka Olcek ve Karlilik Karnesi">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#FFFFFF" />
+            </zone-style>
+          </zone>
+          <zone h="42000" id="8" w="48000" x="52000" y="17000" name="Rapor 2 - Ceyreklik Kar ve Marj Dongusu">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#FFFFFF" />
+            </zone-style>
+          </zone>
+          <zone h="41000" id="9" w="44000" x="0" y="59000" name="Rapor 4 - Likidite ve Komisyon Konumlandirma">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#FFFFFF" />
+            </zone-style>
+          </zone>
+          <zone h="41000" id="10" w="56000" x="44000" y="59000" name="Rapor 3 - Kredi Risk ve Karsilik Matrisi">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#FFFFFF" />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr="background-color" value="#E2E8F0" />
+            <format attr="margin" value="0" />
+          </zone-style>
+        </zone>
+      </zones>
+      <simple-id uuid="{E0F291F7-F7B2-5D31-BA6F-2AE02DB95D04}" />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder="true" name="2. Faiz ve Karsilik Stres Simulatoru">
+      <style />
+      <size sizing-mode="automatic" />
+      <datasources>
+        <datasource name="Parameters" />
+      </datasources>
+      <datasource-dependencies datasource="Parameters">
+        <column caption="Fonlama Faiz Şoku (bps)" datatype="real" name="[Parameter 1]" param-domain-type="range" role="measure" type="quantitative" value="100.0">
+          <calculation class="tableau" formula="100.0" />
+          <range max="500.0" min="-300.0" granularity="25.0" />
+        </column>
+        <column caption="Kredi Karşılık Artış Şoku (%)" datatype="real" name="[Parameter 2]" param-domain-type="range" role="measure" type="quantitative" value="20.0">
+          <calculation class="tableau" formula="20.0" />
+          <range max="100.0" min="0.0" granularity="5.0" />
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="7200" id="2" w="100000" x="0" y="0" type-v2="text">
+            <formatted-text>
+              <run bold="true" fontsize="13" fontcolor="#FFFFFF">KARAR MEKANİZMASI: FONLAMA FAİZİ VE KREDİ KARŞILIK STRES SİMÜLATÖRÜ
+</run>
+              <run bold="false" fontsize="9" fontcolor="#E2E8F0">Sağdaki parametre sürgüleriyle mevduat yeniden fiyatlama şokunun (bps) ve beklenen zarar karşılığı artışının (%) banka kârlarına etkisini canlı test edin</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="border-color" value="#0F2C59" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#0F2C59" />
+            </zone-style>
+          </zone>
+          <zone h="49000" id="3" w="76000" x="0" y="7200" name="Rapor 5 - Stres Senaryo Karsilastirmasi">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#FFFFFF" />
+            </zone-style>
+          </zone>
+          <zone h="43800" id="4" w="76000" x="0" y="56200" name="Rapor 3 - Kredi Risk ve Karsilik Matrisi">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#FFFFFF" />
+            </zone-style>
+          </zone>
+          <zone h="12500" id="5" w="24000" x="76000" y="7200" custom-title="true" mode="slider" param="[Parameters].[Parameter 1]" type-v2="paramctrl">
+            <formatted-text>
+              <run bold="true" fontsize="9" fontcolor="#0F2C59">1. Fonlama Faiz Şoku (bps)</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#F8FAFC" />
+            </zone-style>
+          </zone>
+          <zone h="12500" id="6" w="24000" x="76000" y="19700" custom-title="true" mode="slider" param="[Parameters].[Parameter 2]" type-v2="paramctrl">
+            <formatted-text>
+              <run bold="true" fontsize="9" fontcolor="#0F2C59">2. Kredi Karşılık Şoku (%)</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#F8FAFC" />
+            </zone-style>
+          </zone>
+          <zone h="13000" id="7" w="24000" x="76000" y="32200" name="KPI_Stres_Sonrasi_Kar" show-title="false">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#F8FAFC" />
+            </zone-style>
+          </zone>
+          <zone h="11000" id="8" w="24000" x="76000" y="45200" name="Rapor 5 - Stres Senaryo Karsilastirmasi" pane-specification-id="0" param="[federated.turk_bankacilik_performans].[usr:Calc_Stres_ROE:qk]" type-v2="color">
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#FFFFFF" />
+            </zone-style>
+          </zone>
+          <zone h="43800" id="9" w="24000" x="76000" y="56200" type-v2="text">
+            <formatted-text>
+              <run bold="true" fontsize="13" fontcolor="#0F2C59">Karar Kuralları ve Lejant Notu
+</run>
+              <run bold="false" fontsize="9" fontcolor="#334155">• Kısa vadeli TL mevduat yenileme hızı kredi vadesinden kısa olduğu için +100 bps fonlama şoku ilk çeyrekte net faiz gelirini baskılar.
+• Komisyon/OPEX karşılama oranı %100'ün üzerinde olan özel bankalar (GARAN %152, AKBNK %147) faiz marjı daralmasını komisyon gelirleriyle tamponlar.
+• Cost of Risk &gt; 300 bps hücreleri ihtiyatlı karşılık ayrımını ve yakın izleme geçişlerini işaret eder.</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="border-color" value="#CBD5E1" />
+              <format attr="border-style" value="solid" />
+              <format attr="border-width" value="1" />
+              <format attr="margin" value="1" />
+              <format attr="background-color" value="#F1F5F9" />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr="background-color" value="#E2E8F0" />
+            <format attr="margin" value="0" />
+          </zone-style>
+        </zone>
+      </zones>
+      <simple-id uuid="{5E55F74F-84A7-504F-B381-614E8D8FA138}" />
+    </dashboard>
+    <dashboard name="3. Yonetici Sunum Hikayesi" type="storyboard">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="13" fontcolor="#0F2C59">Türk Bankacılık Sektörü: Özel vs Kamu Kârlılık Dinamikleri ve Stres Dayanıklılığı</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <style />
+      <size sizing-mode="automatic" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="99200" id="2" param="vert" removable="false" type-v2="layout-flow" w="99400" x="300" y="400">
+            <zone h="4200" id="3" type-v2="title" w="99400" x="300" y="400" />
+            <zone h="11000" id="4" is-fixed="true" paired-zone-id="5" removable="false" type-v2="flipboard-nav" w="99400" x="300" y="4600" />
+            <zone h="84000" id="5" paired-zone-id="4" removable="false" type-v2="flipboard" w="99400" x="300" y="15600">
+              <flipboard active-id="1" nav-type="caption" show-nav-arrows="true">
+                <story-points>
+                  <story-point caption="1. Yönetici Özeti: 6 Büyük Bankanın Aktif Ölçeği, Çeyreklik Net Kârı ve ROE Dengesi" captured-sheet="1. Bankacilik Yonetici Komuta Paneli" id="1" />
+                  <story-point caption="2. Çok Boyutlu Karne: Aktif Büyüklüğü, Net Kâr, ROE ve Komisyon/OPEX Karşılama Gücü Yan Yana" captured-sheet="Rapor 1 - Banka Olcek ve Karlilik Karnesi" id="2" />
+                  <story-point caption="3. Para Politikası Geçişkenliği: Net Kâr, Swap Düzeltilmiş NIM ve ROE Döngüsü (2023-Q1 – 2026-Q4E)" captured-sheet="Rapor 2 - Ceyreklik Kar ve Marj Dongusu" id="3" />
+                  <story-point caption="4. Kredi Kalitesi İzleme: Dönemsel Kredi Risk Maliyeti (Cost of Risk - bps) Yoğunluk Matrisi" captured-sheet="Rapor 3 - Kredi Risk ve Karsilik Matrisi" id="4" />
+                  <story-point caption="5. Karar Mekanizması: Fonlama Faizi ve Karşılık Şoku Altında Banka Kâr Dayanıklılık Simülasyonu" captured-sheet="2. Faiz ve Karsilik Stres Simulatoru" id="5" />
+                </story-points>
+              </flipboard>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{832B4456-0FA8-5140-9F38-00273E04C61A}" />
+    </dashboard>
+  </dashboards>
+  <windows source-height="30">
+    <window class="dashboard" name="1. Bankacilik Yonetici Komuta Paneli" tab-color="#0F2C59" maximized="true">
+      <viewpoints>
+        <viewpoint name="KPI_Toplam_Net_Kar">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="KPI_Ortalama_ROE">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="KPI_Komisyon_OPEX">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="KPI_Stres_Sonrasi_Kar">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Rapor 1 - Banka Olcek ve Karlilik Karnesi">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Rapor 2 - Ceyreklik Kar ve Marj Dongusu">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Rapor 4 - Likidite ve Komisyon Konumlandirma">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Rapor 3 - Kredi Risk ve Karsilik Matrisi">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <active id="3" />
+      <simple-id uuid="{410EF66D-58E6-567C-8CE4-C74C5C0195C6}" />
+    </window>
+    <window class="dashboard" name="2. Faiz ve Karsilik Stres Simulatoru" tab-color="#0F2C59">
+      <viewpoints>
+        <viewpoint name="Rapor 5 - Stres Senaryo Karsilastirmasi">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Rapor 3 - Kredi Risk ve Karsilik Matrisi">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="KPI_Stres_Sonrasi_Kar">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <active id="3" />
+      <simple-id uuid="{30B04861-2FFF-5C08-BBC8-458D0310E719}" />
+    </window>
+    <window class="dashboard" name="3. Yonetici Sunum Hikayesi" tab-color="#D97706">
+      <viewpoints />
+      <active id="5" />
+      <simple-id uuid="{B7DE4B39-ED29-52F1-AF6F-5E90D05DA144}" />
+    </window>
+    <window class="worksheet" name="Rapor 1 - Banka Olcek ve Karlilik Karnesi" tab-color="#1D5B79">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{838A7FB0-3CAA-5049-83E7-A518637AAD98}" />
+    </window>
+    <window class="worksheet" name="Rapor 2 - Ceyreklik Kar ve Marj Dongusu" tab-color="#1D5B79">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{703E5FF9-7BE5-5F40-9D18-B333139F5FF9}" />
+    </window>
+    <window class="worksheet" name="Rapor 3 - Kredi Risk ve Karsilik Matrisi" tab-color="#1D5B79">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{642CCCC9-9B40-5274-8ECD-AA70D8E3CEF8}" />
+    </window>
+    <window class="worksheet" name="Rapor 4 - Likidite ve Komisyon Konumlandirma" tab-color="#1D5B79">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{85E2B4A1-6CA2-5448-B11E-716D46C6C797}" />
+    </window>
+    <window class="worksheet" name="Rapor 5 - Stres Senaryo Karsilastirmasi" tab-color="#1D5B79">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{7C2EE88E-6DF9-5AB6-AE3A-170C6C9D5E10}" />
+    </window>
+    <window class="worksheet" name="KPI_Toplam_Net_Kar" hidden="true">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{BCE425DA-A1D2-58E3-B087-AE2051833F28}" />
+    </window>
+    <window class="worksheet" name="KPI_Ortalama_ROE" hidden="true">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{0F17A19E-11A2-5B12-8BB1-2B29EAFF0504}" />
+    </window>
+    <window class="worksheet" name="KPI_Komisyon_OPEX" hidden="true">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{86807433-25E1-5EC8-99EC-5D1D2BA2708D}" />
+    </window>
+    <window class="worksheet" name="KPI_Stres_Sonrasi_Kar" hidden="true">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+      <simple-id uuid="{D74B7BF1-032E-5D19-ADD6-B71AB9D1B6BF}" />
+    </window>
+  </windows>
+</workbook>

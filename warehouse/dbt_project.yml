@@ -1,0 +1,15 @@
+name: 'turk_bankacilik_warehouse'
+version: '1.0.0'
+config-version: 2
+
+profile: 'turk_bankacilik_warehouse'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  turk_bankacilik_warehouse:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

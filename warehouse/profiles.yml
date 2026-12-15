@@ -1,0 +1,7 @@
+turk_bankacilik_warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../data/turk_bankacilik.duckdb'
+      threads: 4
